@@ -65,7 +65,7 @@ int hex_trans(uint32_t in, char *out, size_t size) {
 }
 
 int split_havles(uint32_t in, uint16_t *high, uint16_t *low) {
-	if(high == NULL || low == NULL){
+	if (high == NULL || low == NULL) {
 		return -EINVAL;
 	}
 
@@ -74,3 +74,18 @@ int split_havles(uint32_t in, uint16_t *high, uint16_t *low) {
 
 	return 0;
 }
+
+int binary_trans(uint32_t in, char *out, size_t size) {
+	if (out == NULL || size < 33) {
+		return -ENOBUFS;
+	}
+
+	for (int i = 0; i < 32; i++) {
+		out[31 - i] = '0' + (in & 1); //digit to char
+		in = in >> 1;
+	}
+
+	out[32] = '\0';
+	return 0;
+}
+
