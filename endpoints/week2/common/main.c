@@ -70,7 +70,7 @@ int main(int argc, char *argv[]) {
 
 	//popcount için satırlar
 	uint32_t pop;
-	status = popcount2(number, &pop); //Swar yöntemi
+	status = popcount(number, &pop); //Swar yöntemi
 	if (status != 0) {
 		fprintf(stderr, "Error: sayi bozuk\n");
 		return EXIT_FAILURE;

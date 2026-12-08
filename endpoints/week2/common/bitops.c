@@ -89,9 +89,9 @@ int binary_trans(uint32_t in, char *out, size_t size) {
 	return 0;
 }
 
-int popcount2(uint32_t in, uint32_t *out) {
+int popcount(uint32_t in, uint32_t *out) {
 	if(out == NULL){
-		return -ENOBUFS;
+		return -EINVAL;
 	}
 
     in = (in & 0x55555555) + ((in >> 1) & 0x55555555); // (1) add 2 bits
