@@ -32,7 +32,7 @@ int main(int argc, char *argv[]) {
 			fprintf(stderr, "Error: %s gecersiz sayi\n", argv[1]);
 			return EXIT_FAILURE;
 		}
-		printf("%" PRIu32 "\n", number);
+		printf("Decimal: %" PRIu32 "\n", number);
 
 		//hex için satırlar
 		char tampon[11]; //0xABCDABCD\0 11 taban
@@ -41,7 +41,7 @@ int main(int argc, char *argv[]) {
 			fprintf(stderr, "Error: hex tampon kucuk\n");
 			return EXIT_FAILURE;
 		} else {
-			printf("%s\n", tampon);
+			printf("Hex: %s\n", tampon);
 		}
 
 	}
@@ -65,7 +65,7 @@ int main(int argc, char *argv[]) {
 		fprintf(stderr, "Error: binary tampon kucuk\n");
 		return EXIT_FAILURE;
 	} else {
-		printf("%s\n", bin);
+		printf("Binary: %s\n", bin);
 	}
 
 	//popcount için satırlar
@@ -75,7 +75,7 @@ int main(int argc, char *argv[]) {
 		fprintf(stderr, "Error: sayi bozuk\n");
 		return EXIT_FAILURE;
 	} else {
-		printf("popcount: %" PRIu32 "\n", pop);
+		printf("1 olan bit (popcount): %" PRIu32 "\n", pop);
 	}
 
 	//byte reverse icin satirlar
