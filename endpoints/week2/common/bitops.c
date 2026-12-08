@@ -103,3 +103,19 @@ int popcount(uint32_t in, uint32_t *out) {
     return 0;
 }
 
+int byte_reverse(uint32_t in, uint32_t *out)
+{
+	if (out == NULL) {
+		return -EINVAL;
+	}
+
+	uint32_t sonuc = 0;
+
+	for (int k = 0; k < 4; k++) {
+		uint32_t bayt = (in >> (8 * k)) & 0xFF;
+		sonuc = sonuc | (bayt << (8 * (3 - k)));
+	}
+
+	*out = sonuc;
+	return 0;
+}

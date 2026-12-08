@@ -78,5 +78,14 @@ int main(int argc, char *argv[]) {
 		printf("popcount: %" PRIu32 "\n", pop);
 	}
 
+	//byte reverse icin satirlar
+	uint32_t ters;
+	status = byte_reverse(number, &ters);
+	if (status != 0) {
+		fprintf(stderr, "Error: bayt ters cevirme basarisiz\n");
+		return EXIT_FAILURE;
+	} else {
+		printf("bayt ters: 0x%08" PRIX32 "\n", ters);
+	}
 	return 0;
 }
