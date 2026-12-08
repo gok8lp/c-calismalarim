@@ -89,3 +89,17 @@ int binary_trans(uint32_t in, char *out, size_t size) {
 	return 0;
 }
 
+int popcount2(uint32_t in, uint32_t *out) {
+	if(out == NULL){
+		return -ENOBUFS;
+	}
+
+    in = (in & 0x55555555) + ((in >> 1) & 0x55555555); // (1) add 2 bits
+    in = (in & 0x33333333) + ((in >> 2) & 0x33333333); // (2) add 4 bits
+    in = (in & 0x0F0F0F0F) + ((in >> 4) & 0x0F0F0F0F); // (3)
+    in = (in & 0x00FF00FF) + ((in >> 8) & 0x00FF00FF); // (4)
+    in = (in & 0x0000FFFF) + ((in >> 16) & 0x0000FFFF); // (5)
+    *out = in;
+    return 0;
+}
+

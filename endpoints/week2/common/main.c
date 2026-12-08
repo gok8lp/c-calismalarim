@@ -68,5 +68,15 @@ int main(int argc, char *argv[]) {
 		printf("%s\n", bin);
 	}
 
+	//popcount için satırlar
+	uint32_t pop;
+	status = popcount2(number, &pop); //Swar yöntemi
+	if (status != 0) {
+		fprintf(stderr, "Error: sayi bozuk\n");
+		return EXIT_FAILURE;
+	} else {
+		printf("popcount: %" PRIu32 "\n", pop);
+	}
+
 	return 0;
 }
