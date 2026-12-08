@@ -19,3 +19,12 @@ make -f makefile.x86_64
 -------------------------
 
 ### 2.Hafta ###
+- Terminal üstünden konut satırından bir sayı alıp bunu
+Decimal, Hex, Binary, High/Low byte, 1 olan bit sayısı ve ters byte olarak gösterir.
+derleme makefile
+
+Kullanım için ./week2.bin <number>
+0xZZ, boş metin, 32bit'i aşan bir sayı, argüman yok, -1 bunlara benzer her bir örnek için ne basıldığı + çıkış kodun 1 olduğunu gösterir.
+Popcount ve SWAR için yöntemler araştırıldı
+
+### 3.hafta ###
