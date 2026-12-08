@@ -38,11 +38,10 @@ int main(int argc, char *argv[]) {
 		char tampon[11]; //0xABCDABCD\0 11 taban
 		status = hex_trans(number, tampon, sizeof(tampon));
 		if(status != 0){
-
+			fprintf(stderr, "Error: hex tampon kucuk\n");
 			return EXIT_FAILURE;
 		}else {
-
-
+			printf("%s\n", tampon);
 		}
 
 	}

@@ -9,6 +9,7 @@
 #define COMMON_BITOPS_H_
 
 #include <stdint.h>
+#include <stdio.h>
 
 int decimal_trans(const char *str, uint32_t *out);
 int hex_trans(const uint32_t in, char *out, size_t size);
