@@ -46,5 +46,16 @@ int main(int argc, char *argv[]) {
 
 	}
 
+	//split_havles için satırlar
+	uint16_t high_;
+	uint16_t low_;
+	status = split_havles(number, &high_, &low_);
+	if(status != 0){
+		fprintf(stderr, "Error: sayi ikiye ayrilamadi\n");
+		return EXIT_FAILURE;
+	}else {
+		printf("high: 0x%04" PRIX16 "\n", high_);
+		printf("low: 0x%04" PRIX16 "\n", low_);
+	}
 	return 0;
 }

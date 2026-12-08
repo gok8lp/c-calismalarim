@@ -45,8 +45,7 @@ int decimal_trans(const char *str, uint32_t *out) {
 	return 0;
 }
 
-int hex_trans(uint32_t in, char *out, size_t size)
-{
+int hex_trans(uint32_t in, char *out, size_t size) {
 	static const char rakamlar[] = "0123456789ABCDEF";
 
 	if (out == NULL || size < 11) {
@@ -62,5 +61,16 @@ int hex_trans(uint32_t in, char *out, size_t size)
 	}
 
 	out[10] = '\0';
+	return 0;
+}
+
+int split_havles(uint32_t in, uint16_t *high, uint16_t *low) {
+	if(high == NULL || low == NULL){
+		return -EINVAL;
+	}
+
+	*high = (in >> 16) & 0xFFFF;
+	*low = in & 0xFFFF;
+
 	return 0;
 }

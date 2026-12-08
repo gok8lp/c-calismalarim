@@ -9,10 +9,11 @@
 #define COMMON_BITOPS_H_
 
 #include <stdint.h>
-#include <stdio.h>
+#include <stddef.h>
 
 int decimal_trans(const char *str, uint32_t *out);
 int hex_trans(const uint32_t in, char *out, size_t size);
+int split_havles(uint32_t in, uint16_t *high, uint16_t *low);
 
 #endif /* COMMON_BITOPS_H_ */
 
