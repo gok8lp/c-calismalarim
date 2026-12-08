@@ -6,9 +6,7 @@
  */
 #include "bitops.h"
 
-#include <stdio.h>
 #include <stdlib.h>
-#include <inttypes.h>
 #include <errno.h>
 #include <stdint.h>
 #include <ctype.h>
@@ -47,12 +45,22 @@ int decimal_trans(const char *str, uint32_t *out) {
 	return 0;
 }
 
-void hexTrans() {
-	return;
+int hex_trans(uint32_t in, char *out, size_t size)
+{
+	static const char rakamlar[] = "0123456789ABCDEF";
+
+	if (out == NULL || size < 11) {
+		return -ENOBUFS;
+	}
+
+	out[0] = '0';
+	out[1] = 'x';
+
+	for (int i = 0; i < 8; i++) {
+		out[9 - i] = rakamlar[in % 16];
+		in = in / 16;
+	}
+
+	out[10] = '\0';
+	return 0;
 }
-
-void binaryTrans() {
-
-	return;
-}
-

@@ -12,15 +12,17 @@
 #include <errno.h>
 
 int main(int argc, char *argv[]) {
-
+	uint32_t number;
+	int status = 0;
 	if (argc != 2) {
 		fprintf(stderr,"How can i use: ./bitaraci <number>\n");
 		fprintf(stderr,"Exp: ./bitaraci 4660\n");
 		fprintf(stderr,"     ./bitaraci 0x1234\n");
 		exit(EXIT_FAILURE);
 	} else {
-		uint32_t number;
-		int status = decimal_trans(argv[1], &number);
+		//decima_trans için satırlar
+		//uint32_t number;
+		status = decimal_trans(argv[1], &number);
 
 		if(status == -ERANGE){
 			fprintf(stderr, "Error: %s sayi cok buyuk\n", argv[1]);
@@ -31,6 +33,17 @@ int main(int argc, char *argv[]) {
 			return EXIT_FAILURE;
 		}
 		printf("%" PRIu32 "\n", number);
+
+		//hex için satırlar
+		char tampon[11]; //0xABCDABCD\0 11 taban
+		status = hex_trans(number, tampon, sizeof(tampon));
+		if(status != 0){
+
+			return EXIT_FAILURE;
+		}else {
+
+
+		}
 
 	}
 

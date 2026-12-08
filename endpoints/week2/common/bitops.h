@@ -11,7 +11,7 @@
 #include <stdint.h>
 
 int decimal_trans(const char *str, uint32_t *out);
-
+int hex_trans(const uint32_t in, char *out, size_t size);
 
 #endif /* COMMON_BITOPS_H_ */
 
